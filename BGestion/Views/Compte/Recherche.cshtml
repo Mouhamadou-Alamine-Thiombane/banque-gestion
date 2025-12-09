@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Recherche de compte";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Recherche de compte</h3>
+                </div>
+                <div class="card-body">
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+
+                    <form asp-action="Recherche" method="post">
+                        <div class="form-group mb-3">
+                            <label for="numeroCompte" class="form-label">Numéro de compte :</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="numeroCompte" 
+                                   name="numeroCompte" 
+                                   placeholder="Ex: C00123456" 
+                                   required 
+                                   autofocus>
+                            <div class="form-text">
+                                Saisissez le numéro de compte pour afficher les détails.
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search me-2"></i>Rechercher
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-4">
+                        <h5>Exemples de comptes disponibles :</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item">C00123456 (Compte exemple principal)</li>
+                            <li class="list-group-item">C00000001</li>
+                            <li class="list-group-item">C00000002</li>
+                            <li class="list-group-item">... etc jusqu'à C00000010</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
